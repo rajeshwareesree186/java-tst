@@ -1,0 +1,136 @@
+
+public class SetB {
+
+    public static void main(String[] args) {
+
+        // Q1 - Even or Odd
+        int n = 7;
+
+        if (n % 2 == 0) {
+            System.out.println("Even");
+        } else {
+            System.out.println("Odd");
+        }
+
+
+        // Q2 - Sum of Digits
+        int num = 4826;
+        int sum = 0;
+
+        while (num != 0) {
+            int digit = num % 10;
+            sum = sum + digit;
+            num = num / 10;
+        }
+
+        System.out.println("Sum of digits: " + sum);
+
+
+        // Q3 - Loop Tracing
+        int total = 0;
+
+        for (int i = 1; i <= 4; i++) {
+            total = total + (i * 2);
+        }
+
+        System.out.println("Q3 Output: " + total);
+
+
+        // Q4 - Smallest Among Three Numbers
+        int a = 10, b = 5, c = 15;
+
+        if (a < b && a < c) {
+            System.out.println("Smallest: " + a);
+        } else if (b < c) {
+            System.out.println("Smallest: " + b);
+        } else {
+            System.out.println("Smallest: " + c);
+        }
+
+
+        // Q5 - Pattern
+        int size = 4;
+
+        for (int i = size; i >= 1; i--) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+
+
+        // Q6 - Move Zeros to End
+        int arr[] = {0, 5, 0, 3, 12, 0, 8};
+
+        int index = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] != 0) {
+                arr[index] = arr[i];
+                index++;
+            }
+        }
+
+        while (index < arr.length) {
+            arr[index] = 0;
+            index++;
+        }
+
+        System.out.print("After moving zeros: ");
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.print(arr[i] + " ");
+        }
+
+        System.out.println();
+
+
+        // Q7 - Palindrome Validation
+        String str = "madam";
+
+        boolean palindrome = true;
+
+        int left = 0;
+        int right = str.length() - 1;
+
+        while (left < right) {
+
+            if (str.charAt(left) != str.charAt(right)) {
+                palindrome = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+
+        if (palindrome) {
+            System.out.println("Palindrome");
+        } else {
+            System.out.println("Not a Palindrome");
+        }
+
+
+        // Q8 - Maximum Consecutive Ones
+        int arr2[] = {1, 1, 0, 1, 1, 1, 0, 1, 1};
+
+        int count = 0;
+        int max = 0;
+
+        for (int i = 0; i < arr2.length; i++) {
+
+            if (arr2[i] == 1) {
+                count++;
+
+                if (count > max) {
+                    max = count;
+                }
+            } else {
+                count = 0;
+            }
+        }
+
+        System.out.println("Maximum Consecutive Ones: " + max);
+
+    }
+}
